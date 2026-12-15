@@ -65,9 +65,12 @@
       max-width: 880px;
       margin: 0 auto;
       padding: calc(14px + env(safe-area-inset-top)) 16px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1 1 auto; }
 
     .brand-icon {
       width: 44px;
@@ -104,6 +107,175 @@
       font-weight: 700;
       color: var(--ink-faint);
       letter-spacing: -0.01em;
+    }
+
+    /* ================= 홈 화면에 추가 ================= */
+    .install-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      padding: 5px 10px;
+      border: 1.5px solid #E7C9BB;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--deep);
+      box-shadow: 0 1px 4px rgba(36, 33, 30, 0.06);
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .install-btn:active { background: var(--accent-soft); }
+    .install-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .install-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+      background: rgba(36, 33, 30, 0.45);
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+    }
+    .install-sheet {
+      width: 100%;
+      max-width: 360px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 17px 18px 16px;
+      animation: install-pop 0.16s ease-out;
+    }
+    @keyframes install-pop {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+    .install-head { display: flex; align-items: flex-start; gap: 8px; }
+    .install-head h2 {
+      flex: 1 1 auto;
+      margin: 0;
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1.35;
+      color: var(--deep);
+      word-break: keep-all;
+    }
+    .install-close {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      margin: -3px -4px 0 0;
+      border: 0;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .install-lead {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+    .install-lead b { color: var(--deep); }
+    .install-steps {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: ins;
+      display: grid;
+      gap: 8px;
+    }
+    .install-steps li {
+      counter-increment: ins;
+      display: flex;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .install-steps li b { color: var(--deep); }
+    .install-steps li::before {
+      content: counter(ins);
+      flex: 0 0 auto;
+      width: 19px;
+      height: 19px;
+      margin-top: 1px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--deep);
+      font-size: 11.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .install-actions { margin-top: 14px; display: flex; gap: 8px; }
+    .install-copy {
+      flex: 1 1 auto;
+      padding: 9px 12px;
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--deep);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .install-copy.ok { border-color: var(--done); color: var(--done); background: var(--done-soft); }
+    .install-note {
+      margin: 12px 0 0;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink-faint);
+      word-break: keep-all;
+    }
+
+    .install-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      z-index: 95;
+      transform: translate(-50%, 8px);
+      max-width: calc(100vw - 32px);
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--tip-bg);
+      color: var(--tip-ink);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .install-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* 아주 좁은 화면(360px 등)에서도 제목이 잘리지 않게 */
+    @media (max-width: 370px) {
+      .head-inner { gap: 8px; }
+      .brand { gap: 8px; }
+      .brand h1 { font-size: 20px; }
     }
 
     /* 주제 선택란 (전체 폭) */
@@ -1201,6 +1373,7 @@
         print-color-adjust: exact;
       }
       header.app-header, nav.tab-nav, main.wrap, footer.app-foot, #word-tip { display: none !important; }
+      .install-btn, .install-modal, .install-toast { display: none !important; }
       #print-area { display: block !important; }
       #print-area .ps-head, #print-area .ps-sec, #print-area table.ps-table,
       #print-area .ps-ops, #print-area .ps-write { break-inside: avoid; page-break-inside: avoid; }
@@ -1228,6 +1401,7 @@
           <p>하루 한 편, 읽고 · 낭독하고 · 생각해요</p>
         </div>
       </div>
+      <button type="button" id="install-btn" class="install-btn" aria-label="이 사이트를 스마트폰 홈 화면에 추가">📲 홈 추가</button>
     </div>
 
     <div class="topic-row">
@@ -1451,6 +1625,18 @@
   <footer class="app-foot">© 2026 supermom82. All rights reserved.</footer>
 
   <div id="word-tip" class="word-tip hidden" role="tooltip"></div>
+
+  <!-- ================= 홈 화면에 추가 ================= -->
+  <div id="install-modal" class="install-modal hidden" role="dialog" aria-modal="true" aria-labelledby="install-title">
+    <div class="install-sheet" role="document">
+      <div class="install-head">
+        <h2 id="install-title">📲 홈 화면에 추가</h2>
+        <button type="button" id="install-close" class="install-close" aria-label="닫기">✕</button>
+      </div>
+      <div id="install-body"></div>
+    </div>
+  </div>
+  <div id="install-toast" class="install-toast" role="status" aria-live="polite"></div>
 
   <script>
     /* ============================================================
@@ -2696,5 +2882,215 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
   </script>
+  <script>
+  /* ===================== 홈 화면에 추가 ===================== */
+  (function () {
+    var btn = document.getElementById('install-btn');
+    var modal = document.getElementById('install-modal');
+    var modalBody = document.getElementById('install-body');
+    var closeBtn = document.getElementById('install-close');
+    var toastEl = document.getElementById('install-toast');
+    var deferredPrompt = null;
+    var lastFocus = null;
+    var toastTimer = null;
+    var prevOverflow = '';
+
+    function ua() { return navigator.userAgent || ''; }
+
+    function standaloneNow() {
+      try {
+        if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+        if (window.matchMedia && window.matchMedia('(display-mode: minimal-ui)').matches) return true;
+        if (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) return true;
+      } catch (err) {}
+      return window.navigator.standalone === true;
+    }
+
+    function syncButton() {
+      if (!btn) return;
+      if (standaloneNow()) {
+        btn.classList.add('hidden');
+        btn.setAttribute('aria-hidden', 'true');
+      } else {
+        btn.classList.remove('hidden');
+        btn.removeAttribute('aria-hidden');
+      }
+    }
+
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+    }
+
+    function stepsHtml(steps) {
+      return '<ol class="install-steps">' + steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>';
+    }
+
+    function copyBtnHtml() {
+      return '<div class="install-actions"><button type="button" class="install-copy">📋 주소 복사</button></div>';
+    }
+
+    function guideHtml() {
+      var u = ua();
+      var ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
+      var android = /Android/.test(u);
+      var inApp = /KAKAOTALK|NAVER\(inapp|DaumApps|Instagram|FBAN|FBAV|FB_IAB|Line\/|Twitter|Threads|everytime|WhatsApp|Snapchat|Pinterest|TikTok|Musical_ly/i.test(u)
+        || (android && /;\s*wv\)/.test(u))
+        || (ios && !/Safari|CriOS|FxiOS|EdgiOS/.test(u));
+
+      if (inApp) {
+        return '<p class="install-lead">카카오톡 같은 앱 안에서는 홈 화면에 추가가 안 돼요.<br>먼저 <b>다른 브라우저(Safari·Chrome)</b>로 열어 주세요.</p>'
+          + stepsHtml([
+              '오른쪽 위 <b>⋮</b> (또는 <b>···</b>) 누르기',
+              '‘다른 브라우저로 열기’ → <b>Safari</b>나 <b>Chrome</b> 고르기',
+              '열린 화면에서 다시 <b>📲 홈 추가</b> 누르기'
+            ])
+          + copyBtnHtml()
+          + '<p class="install-note">주소를 복사해 Safari·Chrome 주소창에 붙여 넣어도 돼요.</p>';
+      }
+
+      if (ios) {
+        return '<p class="install-lead">아이폰·아이패드는 <b>Safari</b>에서 추가하는 게 가장 확실해요.</p>'
+          + stepsHtml([
+              '화면 아래 가운데 <b>공유 버튼(□↑)</b> 누르기',
+              '목록을 내려 <b>‘홈 화면에 추가’</b> 누르기',
+              '오른쪽 위 <b>‘추가’</b> 누르기'
+            ])
+          + copyBtnHtml()
+          + '<p class="install-note">Safari가 아니라면 주소를 복사해 Safari에서 열어 주세요.</p>';
+      }
+
+      if (android) {
+        return '<p class="install-lead">안드로이드 크롬에서는 메뉴에서 바로 추가할 수 있어요.</p>'
+          + stepsHtml([
+              '오른쪽 위 <b>⋮</b> 메뉴 누르기',
+              '<b>‘홈 화면에 추가’</b> 또는 <b>‘앱 설치’</b> 누르기',
+              '<b>‘추가’</b> 누르기'
+            ])
+          + copyBtnHtml()
+          + '<p class="install-note">메뉴에 항목이 없으면 주소를 복사해 크롬에서 열어 주세요.</p>';
+      }
+
+      return '<p class="install-lead">PC에서는 설치 아이콘이나 북마크로 바로가기를 만들 수 있어요.</p>'
+        + stepsHtml([
+            '주소창 오른쪽의 <b>설치 아이콘</b> 누르기 (없으면 <b>⭐ 북마크</b>)',
+            '<b>‘설치’</b> 또는 <b>‘완료’</b> 누르기'
+          ])
+        + '<p class="install-note">휴대폰으로 보신다면 Safari·크롬에서 열면 홈 화면에 추가할 수 있어요.</p>';
+    }
+
+    function copyAddress(el) {
+      var url = location.href;
+
+      function report(yes) {
+        if (yes) {
+          showToast('주소를 복사했어요');
+          if (el) {
+            el.classList.add('ok');
+            el.textContent = '✓ 복사했어요';
+          }
+        } else {
+          showToast('주소를 복사하지 못했어요. 주소창을 길게 눌러 복사해 주세요');
+        }
+      }
+
+      function legacy() {
+        var done = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = url;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '0';
+          ta.style.width = '1px';
+          ta.style.height = '1px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { ta.setSelectionRange(0, url.length); } catch (err) {}
+          done = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (err) { done = false; }
+        report(done);
+      }
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { report(true); }, legacy);
+          return;
+        }
+      } catch (err) {}
+      legacy();
+    }
+
+    function openGuide() {
+      if (!modal || !modalBody) return;
+      modalBody.innerHTML = guideHtml();
+      var copyBtn = modalBody.querySelector('.install-copy');
+      if (copyBtn) copyBtn.addEventListener('click', function () { copyAddress(copyBtn); });
+      lastFocus = document.activeElement;
+      prevOverflow = document.body.style.overflow;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) { try { closeBtn.focus(); } catch (err) {} }
+    }
+
+    function closeGuide() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.style.overflow = prevOverflow || '';
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (err) {} }
+    }
+
+    if (btn) {
+      btn.addEventListener('click', function () {
+        if (deferredPrompt) {
+          var ev = deferredPrompt;
+          deferredPrompt = null;
+          try {
+            ev.prompt();
+            if (ev.userChoice && ev.userChoice.then) { ev.userChoice.then(function () {}, function () {}); }
+            return;
+          } catch (err) {}
+        }
+        openGuide();
+      });
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeGuide);
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeGuide(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeGuide();
+    });
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      deferredPrompt = e;
+      syncButton();
+    });
+
+    window.addEventListener('appinstalled', function () {
+      deferredPrompt = null;
+      syncButton();
+      showToast('홈 화면에 추가됐어요');
+    });
+
+    if (window.matchMedia) {
+      try {
+        var mq = window.matchMedia('(display-mode: standalone)');
+        if (mq.addEventListener) mq.addEventListener('change', syncButton);
+        else if (mq.addListener) mq.addListener(syncButton);
+      } catch (err) {}
+    }
+
+    syncButton();
+  })();
+  </script>
+
 </body>
 </html>
