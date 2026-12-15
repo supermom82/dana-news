@@ -510,6 +510,86 @@
       padding: 0 2px;
     }
 
+    /* ================= 이번 주 낭독 도전 (👍 엄지척 체크) ================= */
+    .thumb-box {
+      margin-top: 16px;
+      background: #FFFCF6;
+      border: 1.5px dashed #E0D2BE;
+      border-radius: 14px;
+      padding: 14px 15px 15px;
+    }
+    .thumb-title {
+      display: block;
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-size: 16.5px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      color: var(--deep);
+    }
+    .thumb-desc {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.7;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+    .thumb-row { display: flex; gap: 8px; margin-top: 12px; }
+    .thumb-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+      padding: 11px 4px;
+      border-radius: 12px;
+      border: 1.5px dashed #DCCFBC;
+      background: #FFFDF8;
+      color: var(--ink-faint);
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease;
+    }
+    .thumb-btn .thumb-emo { filter: grayscale(1) opacity(.45); }
+    .thumb-btn:hover { border-color: #CDBBA2; color: var(--ink-sub); }
+    .thumb-btn:active { transform: scale(.97); }
+    .thumb-btn.on {
+      border: 1.5px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(217, 93, 57, 0.26);
+    }
+    .thumb-btn.on .thumb-emo { filter: none; }
+    .thumb-btn.on:hover { color: #fff; border-color: var(--accent); }
+
+    /* 3회 모두 완료 → 초록 축하 상태 */
+    .thumb-box.thumb-all {
+      background: var(--done-soft);
+      border-style: solid;
+      border-color: rgba(58, 125, 92, 0.42);
+    }
+    .thumb-box.thumb-all .thumb-title { color: var(--done); }
+    .thumb-box.thumb-all .thumb-btn.on {
+      border-color: var(--done);
+      background: var(--done);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(58, 125, 92, 0.26);
+    }
+
+    .thumb-note {
+      margin: 11px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.7;
+      color: var(--deep);
+      background: var(--accent-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+    .thumb-note:empty { display: none; }
+
     /* ================= 단어장 ================= */
     .vocab-list { margin-top: 16px; display: grid; gap: 12px; }
     @media (min-width: 720px) { .vocab-list { grid-template-columns: 1fr 1fr; } }
@@ -1193,6 +1273,19 @@
       <div class="card dlg-card">
         <h2 class="card-title">🎭 오늘의 낱말 낭독 대본</h2>
         <p class="card-desc">아래의 대본을 실감나게 낭독해볼까요?</p>
+
+        <!-- 이번 주 낭독 도전: 낭독을 마칠 때마다 👍를 눌러 엄마에게 공유합니다. -->
+        <div class="thumb-box" id="thumb-box">
+          <span class="thumb-title" id="thumb-title">👍 이번 주 낭독 도전 (0 / 3)</span>
+          <p class="thumb-desc">낭독을 마칠 때마다 👍를 눌러 엄마에게 자랑해 주세요.</p>
+          <div class="thumb-row" id="thumb-row">
+            <button type="button" class="thumb-btn" data-n="1" onclick="tapThumb(this)"><span class="thumb-emo">👍</span> 1회</button>
+            <button type="button" class="thumb-btn" data-n="2" onclick="tapThumb(this)"><span class="thumb-emo">👍</span> 2회</button>
+            <button type="button" class="thumb-btn" data-n="3" onclick="tapThumb(this)"><span class="thumb-emo">👍</span> 3회</button>
+          </div>
+          <p class="thumb-note" id="thumb-note"></p>
+        </div>
+
         <div id="dlg-lines" class="dlg-lines"></div>
       </div>
 
@@ -1564,6 +1657,8 @@
     let currentTab = 'news';
     const LS_DEBATE = 'dana_debate_v1';
     const LS_READ = 'dana_news_state_v1';
+    const LS_THUMB = 'dana_thumb_v1';
+    const THUMB_GOAL = 3;
 
     function loadDebateStore() {
       try { return JSON.parse(localStorage.getItem(LS_DEBATE) || '{}'); } catch (e) { return {}; }
@@ -1596,6 +1691,7 @@
       cur = Number(idx);
       renderNews();
       renderDialogue();
+      renderThumb();
       renderVocab();
       initMatch();
       initQuiz();
@@ -1908,6 +2004,141 @@
         $('rec-note').textContent = '카카오톡 안에서 열면 바로 공유가 막힐 수 있어요. ⋮ 메뉴 → 다른 브라우저(Chrome)로 열기를 해 보시거나, 저장된 파일을 카톡으로 보내 주세요.';
       } else {
         $('rec-note').textContent = '이 브라우저에서는 바로 공유가 지원되지 않아 음성 파일을 저장했어요. 저장한 파일을 카카오톡이나 문자로 엄마에게 보내 주세요.';
+      }
+    }
+
+    /* ============================================================
+       6-B. 이번 주 낭독 도전 (👍 엄지척 · 카톡 공유)
+       ============================================================ */
+    /* 저장 모양: { "<월요일 날짜>": { "<기사 id>": 0~3 } } → 월요일이 바뀌면 자동으로 0 / 3 */
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+    function thumbWeekKey() {
+      const now = new Date();
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const dow = (d.getDay() + 6) % 7;            /* 월요일 = 0 */
+      d.setDate(d.getDate() - dow);
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+
+    function loadThumbStore() {
+      try { return JSON.parse(localStorage.getItem(LS_THUMB) || '{}') || {}; } catch (e) { return {}; }
+    }
+
+    function saveThumbStore(store) {
+      /* 오래된 주는 버리고 이번 주 포함 최근 8주만 남깁니다. */
+      const keys = Object.keys(store).sort();
+      while (keys.length > 8) delete store[keys.shift()];
+      try { localStorage.setItem(LS_THUMB, JSON.stringify(store)); } catch (e) {}
+    }
+
+    function getThumbCount() {
+      const store = loadThumbStore();
+      const week = store[thumbWeekKey()];
+      if (!week) return 0;
+      const n = Number(week[DATA[cur].id]);
+      return (n >= 0 && n <= THUMB_GOAL) ? n : 0;
+    }
+
+    function setThumbCount(n) {
+      const store = loadThumbStore();
+      const key = thumbWeekKey();
+      const id = DATA[cur].id;
+      if (!store[key]) store[key] = {};
+      if (n <= 0) delete store[key][id];
+      else store[key][id] = n;
+      saveThumbStore(store);
+    }
+
+    function renderThumb() {
+      const count = getThumbCount();
+      $('thumb-title').textContent = '👍 이번 주 낭독 도전 (' + count + ' / ' + THUMB_GOAL + ')';
+      $('thumb-row').querySelectorAll('.thumb-btn').forEach((b) => {
+        b.classList.toggle('on', Number(b.dataset.n) <= count);
+      });
+      $('thumb-box').classList.toggle('thumb-all', count >= THUMB_GOAL);
+    }
+
+    function tapThumb(btn) {
+      const n = Number(btn.dataset.n);
+      const count = getThumbCount();
+
+      /* 이미 찍힌 버튼을 다시 누르면 그 회차부터 해제 (공유 창은 열지 않습니다). */
+      if (n <= count) {
+        setThumbCount(n - 1);
+        $('thumb-note').textContent = '';
+        renderThumb();
+        return;
+      }
+
+      setThumbCount(n);
+      renderThumb();
+
+      const title = DATA[cur].title;
+      const text = (n >= THUMB_GOAL)
+        ? '엄마! 단아 "' + title + '" 이번 주 낱말낭독 3번 모두 완료했어요 👍🎉'
+        : '엄마! 단아 오늘 "' + title + '" 낱말낭독 ' + n + '/3회 완료했어요 👍';
+
+      shareThumb(text);
+    }
+
+    /* 클릭 핸들러 안에서 바로 호출해야 아이폰 사파리에서 공유 창이 열립니다. */
+    function shareThumb(text) {
+      const note = $('thumb-note');
+      note.textContent = '';
+
+      if (navigator.share) {
+        try {
+          const p = navigator.share({ title: "단아's 문해력 쑥쑥 뉴스 · 낭독 체크", text: text });
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              note.textContent = '공유 창이 열렸어요. 카카오톡을 골라 엄마에게 보내면 돼요.';
+            }).catch((err) => {
+              if (err && err.name === 'AbortError') {
+                note.textContent = '보내기를 그만두었어요. 다시 누르면 또 보낼 수 있어요.';
+                return;
+              }
+              copyThumbText(text);
+            });
+          } else {
+            note.textContent = '공유 창이 열렸어요. 카카오톡을 골라 엄마에게 보내면 돼요.';
+          }
+          return;
+        } catch (e) {
+          /* 공유가 안 되면 아래 복사 방식으로 넘어갑니다 */
+        }
+      }
+      copyThumbText(text);
+    }
+
+    function copyThumbText(text) {
+      const note = $('thumb-note');
+      const done = () => {
+        note.textContent = '공유 창이 안 열려서 문구를 복사했어요. 카카오톡에 붙여 넣어 엄마에게 보내 주세요.';
+      };
+      const manual = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done();
+          else note.textContent = '복사가 안 됐어요. 아래 문구를 길게 눌러 복사해 주세요: ' + text;
+        } catch (e) {
+          note.textContent = '복사가 안 됐어요. 아래 문구를 길게 눌러 복사해 주세요: ' + text;
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(manual);
+      } else {
+        manual();
       }
     }
 
@@ -2452,6 +2683,7 @@
       sel.addEventListener('change', () => onTopicChange(sel.value));
       renderNews();
       renderDialogue();
+      renderThumb();
       renderVocab();
       switchTab('news');
       initMatch();
