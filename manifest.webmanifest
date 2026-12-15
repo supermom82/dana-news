@@ -1,6 +1,6 @@
 {
   "name": "단아's 문해력 쑥쑥 뉴스",
-  "short_name": "단아 문해력",
+  "short_name": "단아즈 뉴스",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
@@ -9,13 +9,13 @@
   "theme_color": "#D95D39",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "icons/icon-192.png?v=2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icons/icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
