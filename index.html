@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="문해력 쑥쑥 뉴스" />
   <meta name="theme-color" content="#FAF7F2" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
 
@@ -241,6 +242,24 @@
       cursor: pointer;
     }
     .install-copy.ok { border-color: var(--done); color: var(--done); background: var(--done-soft); }
+    .install-chrome {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--deep);
+    }
+    .install-chrome:active { transform: translateY(1px); box-shadow: none; }
+    .install-chrome:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
     .install-note {
       margin: 12px 0 0;
       font-size: 11px;
@@ -2933,6 +2952,26 @@
       return '<div class="install-actions"><button type="button" class="install-copy">📋 주소 복사</button></div>';
     }
 
+    /* 안드로이드에서만: 카카오톡 인앱 브라우저에서 크롬을 1탭으로 연다 */
+    function chromeBtnHtml() {
+      if (!/Android/i.test(ua())) return '';
+      return '<button type="button" class="install-chrome">🌐 크롬으로 바로 열기</button>';
+    }
+
+    function openInChrome(el) {
+      var path = location.host + location.pathname + location.search;
+      var intentUrl = 'intent://' + path + '#Intent;scheme=https;package=com.android.chrome;end';
+      var note = modalBody ? modalBody.querySelector('.install-note') : null;
+      try { location.href = intentUrl; } catch (err) {}
+      setTimeout(function () {
+        /* 크롬으로 넘어갔으면(문서가 숨으면) 아무 것도 하지 않는다 */
+        if (document.hidden) return;
+        if (note) note.textContent = '크롬이 안 열리면 📋 주소 복사 버튼을 눌러 크롬 주소창에 붙여 넣어 주세요.';
+        if (el) el.textContent = '🌐 크롬으로 다시 열기';
+        showToast('크롬이 안 열리면 주소를 복사해 붙여 넣어 주세요');
+      }, 1500);
+    }
+
     function guideHtml() {
       var u = ua();
       var ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
@@ -2942,14 +2981,18 @@
         || (ios && !/Safari|CriOS|FxiOS|EdgiOS/.test(u));
 
       if (inApp) {
+        var copyNote = android
+          ? '🌐 버튼이 안 되면 주소를 복사해 크롬 주소창에 붙여 넣어 주세요.'
+          : '주소를 복사해 Safari·Chrome 주소창에 붙여 넣어도 돼요.';
         return '<p class="install-lead">카카오톡 같은 앱 안에서는 홈 화면에 추가가 안 돼요.<br>먼저 <b>다른 브라우저(Safari·Chrome)</b>로 열어 주세요.</p>'
+          + chromeBtnHtml()
           + stepsHtml([
               '오른쪽 위 <b>⋮</b> (또는 <b>···</b>) 누르기',
               '‘다른 브라우저로 열기’ → <b>Safari</b>나 <b>Chrome</b> 고르기',
               '열린 화면에서 다시 <b>📲 홈 추가</b> 누르기'
             ])
           + copyBtnHtml()
-          + '<p class="install-note">주소를 복사해 Safari·Chrome 주소창에 붙여 넣어도 돼요.</p>';
+          + '<p class="install-note">' + copyNote + '</p>';
       }
 
       if (ios) {
@@ -3033,6 +3076,8 @@
       modalBody.innerHTML = guideHtml();
       var copyBtn = modalBody.querySelector('.install-copy');
       if (copyBtn) copyBtn.addEventListener('click', function () { copyAddress(copyBtn); });
+      var chromeBtn = modalBody.querySelector('.install-chrome');
+      if (chromeBtn) chromeBtn.addEventListener('click', function () { openInChrome(chromeBtn); });
       lastFocus = document.activeElement;
       prevOverflow = document.body.style.overflow;
       modal.classList.remove('hidden');
@@ -3090,6 +3135,13 @@
 
     syncButton();
   })();
+  </script>
+
+  <script>
+    /* 서비스 워커 등록 — 안드로이드 크롬 '1탭 앱 설치' 팝업(beforeinstallprompt) 조건입니다. */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
   </script>
 
 </body>
