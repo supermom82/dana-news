@@ -2619,23 +2619,16 @@
 
     async function sendDebate() {
       const text = debateText();
-      const note = $('debate-note');
       if (navigator.share) {
         try {
           await navigator.share({ title: "단아's 문해력 쑥쑥 뉴스 · 토론", text: text });
-          note.textContent = '공유 창이 열렸어요. 엄마를 골라 보내면 돼요.';
           return;
         } catch (err) {
-          if (err && err.name === 'AbortError') {
-            note.textContent = '보내기를 그만두었어요. 다시 보내려면 버튼을 눌러 주세요.';
-            return;
-          }
+          if (err && err.name === 'AbortError') return;
         }
       }
-      const ok = await copyText(text);
-      note.textContent = ok
-        ? '이 기기에서는 바로 공유가 안 돼서 글로 복사했어요. 카카오톡이나 문자에 붙여 넣어 엄마에게 보내 보세요.'
-        : '복사도 잘 안 됐어요. 글을 손으로 골라 복사해 주세요.';
+      /* 웹 공유가 없는 환경에서는 조용히 클립보드로 복사만 해 둡니다 */
+      await copyText(text);
     }
 
     async function copyDebate() {
