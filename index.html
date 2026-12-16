@@ -2610,13 +2610,11 @@
       if ($('ps-write')) syncPrintInputs();
     }
 
+    /* 수퍼맘에게 보내는 문구는 완료 알림 한 줄로 고정합니다. (2026-12-16 변경) */
+    const NEWS_DONE_TEXT = '수퍼맘~뉴스낭독 완료했어요. 다음 뉴스를 기대할게요~🥰';
+
     function debateText() {
-      const t = DATA[cur];
-      const pick = stance[t.id] ? (stance[t.id] === 'agree' ? '찬성' : '반대') : '아직 고르지 않음';
-      const thought = ($('thought').value || '').trim() || '(아직 쓰지 않음)';
-      return '[오늘의 토론] ' + t.debate.q + '\n' +
-        '내 입장: ' + pick + '\n' +
-        '내 생각: ' + thought;
+      return NEWS_DONE_TEXT;
     }
 
     async function sendDebate() {
@@ -2637,12 +2635,12 @@
       const ok = await copyText(text);
       note.textContent = ok
         ? '이 기기에서는 바로 공유가 안 돼서 글로 복사했어요. 카카오톡이나 문자에 붙여 넣어 엄마에게 보내 보세요.'
-        : '복사도 잘 안 됐어요. 내 생각 칸의 글을 손으로 골라 복사해 주세요.';
+        : '복사도 잘 안 됐어요. 글을 손으로 골라 복사해 주세요.';
     }
 
     async function copyDebate() {
       const ok = await copyText(debateText());
-      $('debate-note').textContent = ok ? '내 생각을 복사했어요. 카카오톡에 붙여 넣어 보세요.' : '복사가 잘 안 됐어요. 글을 손으로 골라 복사해 주세요.';
+      $('debate-note').textContent = ok ? '완료 알림 문구를 복사했어요. 카카오톡에 붙여 넣어 보내 주세요.' : '복사가 잘 안 됐어요. 글을 손으로 골라 복사해 주세요.';
     }
 
     async function copyText(text) {
