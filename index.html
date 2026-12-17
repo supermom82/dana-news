@@ -1195,51 +1195,53 @@
     }
 
     /* ================= 활동지 인쇄 (A4 1장) ================= */
-    @page { size: A4; margin: 10mm 12mm; }
+    /* 상단 왼쪽 오늘의 뉴스 · 상단 오른쪽 핵심 낱말 정리 · 맨 아래 토론대장 */
+    @page { size: A4; margin: 9mm 11mm; }
 
     /* 화면에서는 감춰 두고, 인쇄할 때만 보입니다 */
     #print-area { display: none; }
 
     #print-area {
-      width: 186mm;
+      width: 188mm;
       color: #111;
       background: #fff;
       font-family: 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', -apple-system, sans-serif;
-      font-size: 9.6pt;
-      line-height: 1.45;
+      font-size: 8.7pt;
+      line-height: 1.44;
       letter-spacing: -0.01em;
       text-align: left;
     }
     #print-area * { box-sizing: border-box; }
 
+    /* ---------- 머리말 ---------- */
     .ps-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 5mm;
-      padding-bottom: 1.8mm;
+      padding-bottom: 1.6mm;
       border-bottom: 1.6pt solid #111;
     }
     .ps-brand {
       font-family: 'Jua', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif;
-      font-size: 10pt;
+      font-size: 9.6pt;
       color: #A8431F;
       letter-spacing: 0.01em;
       white-space: nowrap;
     }
     .ps-topic {
-      margin-top: 0.6mm;
-      font-size: 15.5pt;
+      margin-top: 0.4mm;
+      font-size: 13.6pt;
       font-weight: 900;
-      line-height: 1.2;
+      line-height: 1.18;
       color: #111;
     }
     .ps-fields {
       flex: none;
       display: flex;
       flex-direction: column;
-      gap: 1.4mm;
-      font-size: 8.6pt;
+      gap: 1.3mm;
+      font-size: 8.4pt;
       font-weight: 700;
       color: #333;
       white-space: nowrap;
@@ -1247,119 +1249,178 @@
     .ps-field { display: flex; align-items: flex-end; gap: 1.2mm; }
     .ps-line {
       display: inline-block;
-      height: 4.4mm;
+      height: 4.2mm;
       border-bottom: 0.7pt solid #444;
       align-self: flex-end;
     }
-    .ps-name-line { width: 26mm; }
-    .ps-date-short { width: 7.5mm; }
+    .ps-name-line { width: 25mm; }
+    .ps-date-short { width: 7mm; }
 
-    .ps-sec { margin-top: 3.2mm; }
+    /* ---------- 칸(카드) 공통 ---------- */
+    .ps-card {
+      border: 0.8pt solid #D6D3D1;
+      border-radius: 1.6mm;
+      padding: 1.7mm 2.2mm 2.2mm;
+      background: #fff;
+    }
     .ps-h {
       display: flex;
-      align-items: baseline;
-      gap: 2mm;
-      margin: 0 0 1.5mm;
-      padding: 0.6mm 0 0.6mm 2.4mm;
-      border-left: 1.5mm solid #D95D39;
-      font-size: 11.6pt;
+      align-items: center;
+      gap: 1.8mm;
+      margin: 0 0 1.4mm;
+      padding-bottom: 1mm;
+      border-bottom: 0.7pt solid #E7E5E4;
+      font-size: 10.6pt;
       font-weight: 900;
       color: #111;
     }
-    .ps-h em { font-style: normal; font-size: 8.4pt; font-weight: 700; color: #6B7280; }
+    .ps-h b {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 5mm;
+      height: 5mm;
+      border-radius: 1.2mm;
+      background: #D95D39;
+      color: #fff;
+      font-size: 8.6pt;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .ps-h em {
+      margin-left: auto;
+      font-style: normal;
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: #78716C;
+      white-space: nowrap;
+    }
 
-    table.ps-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
+    /* ---------- 상단 2단 그리드 ---------- */
+    .ps-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+      gap: 3.4mm;
+      margin-top: 3mm;
     }
-    table.ps-table td {
-      width: 50%;
-      border: 0.7pt solid #9CA3AF;
-      padding: 1.6mm 2.2mm;
-      vertical-align: top;
+
+    /* 왼쪽: 오늘의 뉴스 */
+    .ps-lead {
+      margin: 0 0 1.7mm;
+      padding: 0.8mm 0 0.8mm 2mm;
+      border-left: 1mm solid #F0C3B2;
+      font-size: 8.2pt;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #57534E;
+      word-break: keep-all;
     }
-    .ps-vtop { display: flex; align-items: baseline; gap: 1.8mm; }
-    .ps-word { font-size: 11.4pt; font-weight: 900; color: #111; }
-    .ps-hanja { font-size: 10pt; font-weight: 700; color: #A8431F; letter-spacing: 0.08em; }
-    .ps-parts { margin-top: 0.6mm; font-size: 8.2pt; font-weight: 700; color: #374151; }
+    .ps-body p { margin: 0; }
+    .ps-body p + p { margin-top: 1.5mm; }
+    .ps-body p.ps-sub {
+      margin-top: 1.9mm;
+      font-size: 8.9pt;
+      font-weight: 900;
+      color: #A8431F;
+    }
+    .ps-body p.ps-sub:first-child { margin-top: 0; }
+    .ps-w {
+      font-weight: 900;
+      color: #A8431F;
+      border-bottom: 0.6pt solid #D95D39;
+      padding-bottom: 0.1mm;
+    }
+
+    /* 오른쪽: 핵심 낱말 정리 */
+    .ps-vlist { list-style: none; margin: 0; padding: 0; }
+    .ps-vlist li { padding: 0.85mm 0 1mm; }
+    .ps-vlist li:first-child { padding-top: 0.2mm; }
+    .ps-vlist li + li { border-top: 0.5pt dashed #D6D3D1; }
+    .ps-vrow { display: flex; align-items: baseline; gap: 1.4mm; }
+    .ps-word { font-size: 10pt; font-weight: 900; color: #111; letter-spacing: -0.01em; }
+    .ps-hanja { font-size: 8.4pt; font-weight: 700; color: #A8431F; letter-spacing: 0.04em; }
+    .ps-parts { margin-left: auto; font-size: 7.1pt; font-weight: 700; color: #78716C; white-space: nowrap; }
     .ps-parts b { color: #D95D39; font-weight: 900; }
-    .ps-mean { margin-top: 0.6mm; font-size: 8.6pt; color: #1F2937; word-break: keep-all; }
-    .ps-fam { margin-top: 0.6mm; font-size: 8.2pt; color: #4B5563; word-break: keep-all; }
-    .ps-fam b { color: #D95D39; font-weight: 900; }
+    .ps-mean { margin-top: 0.3mm; font-size: 7.9pt; line-height: 1.34; color: #1C1917; word-break: keep-all; }
+    .ps-fam { margin-top: 0.2mm; font-size: 7.1pt; line-height: 1.3; color: #57534E; word-break: keep-all; }
+    .ps-fam b { color: #B45309; font-weight: 700; }
 
+    /* ---------- 맨 아래: 토론대장 ---------- */
+    .ps-debate { margin-top: 3.2mm; }
     .ps-q {
       display: flex;
       align-items: baseline;
       gap: 2.4mm;
-      padding: 2mm 3mm;
+      padding: 1.7mm 3mm;
       border: 1pt solid #374151;
       border-radius: 1.6mm;
       background: #FBEEE8;
     }
     .ps-q-label {
       flex: none;
-      font-size: 8pt;
+      font-size: 7.6pt;
       font-weight: 900;
       color: #A8431F;
       border: 0.7pt solid #D95D39;
       border-radius: 999px;
       padding: 0.2mm 2mm;
+      white-space: nowrap;
     }
-    .ps-q-text { font-size: 11.6pt; font-weight: 900; color: #111; line-height: 1.35; }
+    .ps-q-text { font-size: 11pt; font-weight: 900; color: #111; line-height: 1.32; word-break: keep-all; }
 
     .ps-ops {
       display: table;
       width: 100%;
       table-layout: fixed;
-      margin-top: 2mm;
+      margin-top: 1.9mm;
       border: 0.7pt solid #9CA3AF;
     }
     .ps-op {
       display: table-cell;
       width: 50%;
       vertical-align: top;
-      padding: 1.6mm 2.4mm 2mm;
+      padding: 1.4mm 2.4mm 1.7mm;
     }
     .ps-op + .ps-op { border-left: 0.7pt solid #9CA3AF; }
-    .ps-op-t { font-size: 9.6pt; font-weight: 900; margin-bottom: 0.4mm; }
+    .ps-op-t { font-size: 9pt; font-weight: 900; margin-bottom: 0.3mm; }
     .ps-op.agree .ps-op-t { color: #1D4ED8; }
     .ps-op.disagree .ps-op-t { color: #B91C1C; }
-    .ps-op ul { margin: 0; padding-left: 4mm; }
+    .ps-op ul { margin: 0; padding-left: 3.8mm; }
     .ps-op li {
-      margin-top: 0.6mm;
-      font-size: 8.6pt;
-      line-height: 1.4;
+      margin-top: 0.5mm;
+      font-size: 8.2pt;
+      line-height: 1.36;
       color: #1F2937;
       word-break: keep-all;
     }
 
-    .ps-stance { display: flex; align-items: center; gap: 5mm; margin-top: 2.4mm; }
-    .ps-stance-label { font-size: 9.6pt; font-weight: 900; }
-    .ps-check { display: inline-flex; align-items: center; gap: 1.6mm; font-size: 10.4pt; font-weight: 900; }
+    .ps-stance { display: flex; align-items: center; gap: 4.6mm; margin-top: 2mm; }
+    .ps-stance-label { font-size: 9.2pt; font-weight: 900; }
+    .ps-check { display: inline-flex; align-items: center; gap: 1.5mm; font-size: 9.8pt; font-weight: 900; }
     .ps-check i {
-      width: 4.6mm;
-      height: 4.6mm;
+      width: 4.4mm;
+      height: 4.4mm;
       border: 0.9pt solid #111;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-style: normal;
-      font-size: 9pt;
+      font-size: 8.6pt;
       font-weight: 900;
       line-height: 1;
     }
-    .ps-stance-hint { font-size: 8pt; font-weight: 700; color: #6B7280; }
+    .ps-stance-hint { font-size: 7.6pt; font-weight: 700; color: #78716C; }
 
-    .ps-write-label { margin-top: 2.6mm; font-size: 9.6pt; font-weight: 900; }
-    .ps-write-label em { font-style: normal; font-size: 8.2pt; font-weight: 700; color: #6B7280; }
+    .ps-write-label { margin-top: 2.2mm; font-size: 9.2pt; font-weight: 900; }
+    .ps-write-label em { font-style: normal; font-size: 7.8pt; font-weight: 700; color: #78716C; }
     .ps-write {
       position: relative;
-      margin-top: 1.2mm;
+      margin-top: 1mm;
       border: 0.8pt solid #6B7280;
       border-radius: 1.6mm;
     }
-    .ps-rule { height: 8.4mm; border-bottom: 0.5pt solid #C7C9CE; }
+    .ps-rule { height: 8mm; border-bottom: 0.5pt solid #C7C9CE; }
     .ps-rule:last-child { border-bottom: none; }
     .ps-written {
       position: absolute;
@@ -1367,23 +1428,37 @@
       left: 3mm;
       right: 3mm;
       margin: 0;
-      font-size: 10.2pt;
-      line-height: 8.4mm;
+      font-size: 10pt;
+      line-height: 8mm;
       color: #111;
       white-space: pre-wrap;
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
     .ps-foot {
-      margin-top: 2.6mm;
-      padding-top: 1.4mm;
+      margin-top: 2.2mm;
+      padding-top: 1.2mm;
       border-top: 0.5pt dashed #C7C9CE;
       text-align: center;
-      font-size: 7.6pt;
+      font-size: 7.4pt;
       font-weight: 700;
       color: #9CA3AF;
     }
 
+    /* ---------- 1·2학년(단아·채원)은 글자를 조금 크게 ---------- */
+    .ps-topic { font-size: 14.2pt; }
+    .ps-lead { font-size: 9pt; }
+    .ps-body { font-size: 9.5pt; line-height: 1.52; }
+    .ps-body p + p { margin-top: 1.9mm; }
+    .ps-body p.ps-sub { font-size: 9.9pt; margin-top: 2.2mm; }
+    .ps-word { font-size: 10.8pt; }
+    .ps-hanja { font-size: 9pt; }
+    .ps-parts { font-size: 7.5pt; }
+    .ps-mean { font-size: 8.6pt; line-height: 1.4; }
+    .ps-fam { font-size: 7.7pt; }
+    .ps-q-text { font-size: 11.6pt; }
+    .ps-op li { font-size: 8.9pt; line-height: 1.4; }
+    .ps-stance-label, .ps-write-label { font-size: 9.6pt; }
     @media print {
       html, body {
         margin: 0 !important;
@@ -1397,7 +1472,7 @@
       header.app-header, nav.tab-nav, main.wrap, footer.app-foot, #word-tip { display: none !important; }
       .install-btn, .install-modal, .install-toast { display: none !important; }
       #print-area { display: block !important; }
-      #print-area .ps-head, #print-area .ps-sec, #print-area table.ps-table,
+      #print-area .ps-head, #print-area .ps-grid, #print-area .ps-card,
       #print-area .ps-ops, #print-area .ps-write { break-inside: avoid; page-break-inside: avoid; }
     }
 
@@ -1593,7 +1668,7 @@
           <button type="button" class="btn btn-quiet" onclick="copyDebate()">📋 복사하기</button>
           <button type="button" class="btn btn-print" onclick="printWorksheet()">🖨️ 활동지 인쇄</button>
         </div>
-        <p class="print-hint">🖨️ 활동지 인쇄를 누르면 오늘 주제의 <b>단어 정리 + 토론 활동지</b>가 A4 한 장으로 나와요. 연필로 내 입장과 내 생각을 적어 보세요.</p>
+        <p class="print-hint">🖨️ 활동지 인쇄를 누르면 오늘 주제의 <b>뉴스 + 낱말 정리 + 토론대장</b>이 A4 한 장으로 나와요. 연필로 내 입장과 내 생각을 적어 보세요.</p>
         <p id="debate-note" class="debate-note"></p>
       </div>
     </section>
@@ -1613,13 +1688,23 @@
       </div>
     </div>
 
-    <section class="ps-sec">
-      <h3 class="ps-h">1) 핵심 단어 &amp; 한자 정리 <em id="ps-vocab-count"></em></h3>
-      <table class="ps-table" id="ps-vocab"></table>
-    </section>
+    <!-- 상단 2단: 왼쪽 오늘의 뉴스 · 오른쪽 핵심 낱말 정리 -->
+    <div class="ps-grid">
+      <section class="ps-card">
+        <h3 class="ps-h"><b>1</b>오늘의 뉴스</h3>
+        <p class="ps-lead" id="ps-lead"></p>
+        <div class="ps-body" id="ps-news"></div>
+      </section>
 
-    <section class="ps-sec">
-      <h3 class="ps-h">2) 찬반 토론 활동지</h3>
+      <section class="ps-card">
+        <h3 class="ps-h"><b>2</b>핵심 낱말 정리<em id="ps-vocab-count"></em></h3>
+        <ul class="ps-vlist" id="ps-vocab"></ul>
+      </section>
+    </div>
+
+    <!-- 맨 아래 전체 너비: 토론대장 -->
+    <section class="ps-card ps-debate">
+      <h3 class="ps-h"><b>3</b>토론대장<em>찬성·반대 친구들 의견을 읽고 내 생각을 적어 보세요</em></h3>
       <div class="ps-q"><span class="ps-q-label">토론 질문</span><span class="ps-q-text" id="ps-q"></span></div>
       <div class="ps-ops">
         <div class="ps-op agree">
@@ -2666,7 +2751,7 @@
        9-1. 활동지 인쇄 (A4 1장)
        ============================================================ */
     const PS_ROWS = 7;          // 내 생각 적기 밑줄 개수
-    const PS_LINE_MM = 8.4;     // 밑줄 한 칸 높이
+    const PS_LINE_MM = 8;       // 밑줄 한 칸 높이
 
     /* 글이 밑줄 칸을 넘는지 미리 재어 봅니다 (화면에 안 보여도 잴 수 있게) */
     function psCountLines(text, fontPt, maxMm) {
@@ -2707,32 +2792,53 @@
       const p = write.querySelector('.ps-written');
       if (p) {
         // 글이 길면 밑줄 칸 안(7줄)에 들어오도록 글씨를 조금 줄입니다
-        let pt = 10.2;
-        while (pt > 8 && psCountLines(wrote, pt, 180) > PS_ROWS) pt -= 0.4;
+        let pt = 10;
+        while (pt > 8 && psCountLines(wrote, pt, 182) > PS_ROWS) pt -= 0.4;
         p.style.fontSize = pt.toFixed(1) + 'pt';
       }
+    }
+
+    /* 인쇄용 뉴스 본문: 말풍선 버튼과 이벤트 속성을 걷어 내고, 낱말만 밑줄·굵게 남깁니다 */
+    function psNewsHtml(t) {
+      const box = document.createElement('div');
+      box.innerHTML = t.body.map((b) => (typeof b === 'string')
+        ? '<p>' + b + '</p>'
+        : '<p class="ps-sub">' + esc(b.sub) + '</p><p>' + b.p + '</p>').join('');
+
+      /* 점선 밑줄 단어 버튼 → 인쇄용 span (data-* / onclick / type 모두 제거) */
+      Array.prototype.slice.call(box.querySelectorAll('button')).forEach((btn) => {
+        const s = document.createElement('span');
+        s.className = 'ps-w';
+        s.textContent = btn.textContent;
+        btn.parentNode.replaceChild(s, btn);
+      });
+      Array.prototype.slice.call(box.querySelectorAll('*')).forEach((el) => {
+        Array.prototype.slice.call(el.attributes).forEach((a) => {
+          if (/^on/i.test(a.name) || /^data-/i.test(a.name) || a.name === 'type') el.removeAttribute(a.name);
+        });
+      });
+      return box.innerHTML;
     }
 
     function renderPrintSheet() {
       const t = DATA[cur];
 
       $('ps-topic').textContent = t.menu;
-      $('ps-vocab-count').textContent = '낱말 ' + t.vocab.length + '개 · 한자 뜻과 쉬운 설명';
+      $('ps-lead').textContent = t.sub || '';
+      $('ps-news').innerHTML = psNewsHtml(t);
+      $('ps-vocab-count').textContent = '낱말 ' + t.vocab.length + '개';
 
-      const cells = t.vocab.map((v) => {
+      $('ps-vocab').innerHTML = t.vocab.map((v) => {
         const parts = v.parts.map((p) => '<b>' + esc(p[0]) + '</b> ' + esc(p[1])).join(' · ');
-        const fam = v.fam.map((f) => esc(f[1])).join(', ');
-        return '<div class="ps-vtop"><span class="ps-word">' + esc(v.word) + '</span><span class="ps-hanja">' + esc(v.hanja) + '</span></div>' +
-          '<div class="ps-parts">' + parts + '</div>' +
+        const fam = v.fam.map((f) => esc(f[1])).join(' · ');
+        return '<li>' +
+          '<div class="ps-vrow"><span class="ps-word">' + esc(v.word) + '</span>' +
+            '<span class="ps-hanja">' + esc(v.hanja) + '</span>' +
+            '<span class="ps-parts">' + parts + '</span></div>' +
           '<div class="ps-mean">' + esc(v.meaning) + '</div>' +
-          '<div class="ps-fam"><b>이 한자가 들어간 말</b> ' + fam + '</div>';
-      });
-
-      let rows = '';
-      for (let i = 0; i < cells.length; i += 2) {
-        rows += '<tr><td>' + cells[i] + '</td><td>' + (cells[i + 1] || '') + '</td></tr>';
-      }
-      $('ps-vocab').innerHTML = rows;
+          '<div class="ps-fam"><b>이 한자가 들어간 말</b> ' + fam + '</div>' +
+        '</li>';
+      }).join('');
 
       $('ps-q').textContent = t.debate.q;
       $('ps-agree').innerHTML = t.debate.agree.map((s) => '<li>' + esc(s) + '</li>').join('');
