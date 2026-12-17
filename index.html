@@ -1665,7 +1665,6 @@
 
         <div class="debate-actions">
           <button type="button" class="btn btn-primary" onclick="sendDebate()">📤 뉴스완독 수퍼맘에게 알리기</button>
-          <button type="button" class="btn btn-quiet" onclick="copyDebate()">📋 복사하기</button>
           <button type="button" class="btn btn-print" onclick="printWorksheet()">🖨️ 활동지 인쇄</button>
         </div>
         <p class="print-hint">🖨️ 활동지 인쇄를 누르면 오늘 주제의 <b>뉴스 + 낱말 정리 + 토론대장</b>이 A4 한 장으로 나와요. 연필로 내 입장과 내 생각을 적어 보세요.</p>
@@ -2716,11 +2715,6 @@
       }
       /* 웹 공유가 없는 환경에서는 조용히 클립보드로 복사만 해 둡니다 */
       await copyText(text);
-    }
-
-    async function copyDebate() {
-      const ok = await copyText(debateText());
-      $('debate-note').textContent = ok ? '완료 알림 문구를 복사했어요. 카카오톡에 붙여 넣어 보내 주세요.' : '복사가 잘 안 됐어요. 글을 손으로 골라 복사해 주세요.';
     }
 
     async function copyText(text) {
