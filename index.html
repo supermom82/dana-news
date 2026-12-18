@@ -1193,6 +1193,9 @@
       line-height: 1.65;
       color: var(--ink-faint);
     }
+    /* 토론대장 맨 아래: 뉴스완독 알리기 (인쇄 버튼·안내 문구 아래) */
+    .debate-send { display: flex; margin: 22px 0 0; }
+    .debate-send .btn { max-width: 100%; }
 
     /* ================= 활동지 인쇄 (A4 1장) ================= */
     /* 상단 왼쪽 오늘의 뉴스 · 상단 오른쪽 핵심 낱말 정리 · 맨 아래 토론대장 */
@@ -1664,10 +1667,12 @@
         <textarea id="thought" class="thought" rows="4" placeholder="나는 (찬성 / 반대)예요. 왜냐하면 ..."></textarea>
 
         <div class="debate-actions">
-          <button type="button" class="btn btn-primary" onclick="sendDebate()">📤 뉴스완독 수퍼맘에게 알리기</button>
           <button type="button" class="btn btn-print" onclick="printWorksheet()">🖨️ 활동지 인쇄</button>
         </div>
         <p class="print-hint">🖨️ 활동지 인쇄를 누르면 오늘 주제의 <b>뉴스 + 낱말 정리 + 토론대장</b>이 A4 한 장으로 나와요. 연필로 내 입장과 내 생각을 적어 보세요.</p>
+        <div class="debate-send">
+          <button type="button" class="btn btn-primary" onclick="sendDebate()">📤 뉴스완독 수퍼맘에게 알리기</button>
+        </div>
         <p id="debate-note" class="debate-note"></p>
       </div>
     </section>
